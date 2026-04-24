@@ -12,7 +12,7 @@ import android.os.Environment
 import androidx.core.content.FileProvider
 import android.graphics.BitmapFactory
 import androidx.exifinterface.media.ExifInterface
-
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import com.ebookfrenzy.deyecyeyestesting.ml.Yolo5s
 import com.ebookfrenzy.deyecyeyestesting.ml.EfficientnetModel
@@ -27,7 +27,7 @@ import org.tensorflow.lite.support.common.ops.NormalizeOp
 import org.tensorflow.lite.support.tensorbuffer.TensorBuffer
 
 class MainActivity : AppCompatActivity() {
-
+#ssssss
     private lateinit var photoUri: Uri
     private lateinit var photoFile: File
     lateinit var imageView: ImageView
@@ -58,9 +58,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         choosePhoto.setOnClickListener {
-            val intent = Intent(Intent.ACTION_GET_CONTENT)
-            intent.type = "image/*"
-            startActivityForResult(Intent.createChooser(intent, "Select Image"), 1)
+            try {
+                val intent = Intent(Intent.ACTION_GET_CONTENT)
+                intent.type = "image/*"
+                startActivityForResult(Intent.createChooser(intent, "Select Image"), 1)
+            } catch (e: Exception) {
+                Log.e("FishFreshness", "Error choosing photo", e)
+                Toast.makeText(this, "Error choosing photo", Toast.LENGTH_SHORT).show()
+            }
         }
 
         predict.setOnClickListener {
@@ -99,8 +104,8 @@ class MainActivity : AppCompatActivity() {
 
             //Try new model
             //val classifier = EfficientnetModel.newInstance(this)
-            //val classifier = ImprovisedValidFalseEfficientnetModel.newInstance(this)
-            val classifier = ImprovisedValidTrueEfficientnetModel.newInstance(this)
+            val classifier = ImprovisedValidFalseEfficientnetModel.newInstance(this)
+            //val classifier = ImprovisedValidTrueEfficientnetModel.newInstance(this)
 
 
             val resizeProcessor = ImageProcessor.Builder()
